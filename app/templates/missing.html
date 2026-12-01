@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>链接无效 · 唱词对位台</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="share-body">
+  <main class="card share-card missing-card">
+    <h1>打不开这份分谱</h1>
+    <p class="err">链接 <code>/p/{{ pid }}</code> 不存在。</p>
+    <p class="hint">可能原因：链接复制不完整；或服务进程已重启——本演示的发谱快照保存在服务内存中，
+      仅在服务运行期间有效（助教重启 Docker Compose / 进程后旧链接会失效）。
+      请向助教索要当前服务上的新链接。</p>
+    <p><a href="/">返回唱词对位台首页</a></p>
+  </main>
+</body>
+</html>

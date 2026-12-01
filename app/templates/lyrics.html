@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>唱词落拍 · 唱词对位台</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="share-body" data-page="lyrics" data-pid="{{ pid }}">
+  <header class="share-head">
+    <h1>唱词落拍（只读）</h1>
+    <p class="hint" id="shareMeta">加载中…</p>
+    <nav class="share-nav" id="partLinks"></nav>
+  </header>
+
+  <main class="card share-card">
+    <h2>每字落在哪一格（每半拍一格）</h2>
+    <div id="lyricsGrid" class="share-grid"></div>
+    <h2 style="margin-top:18px">逐字落拍表</h2>
+    <table class="beat-table" id="beatTable">
+      <thead><tr><th>字序</th><th>唱词</th><th>起拍格号</th><th>拍号（2 格 = 1 拍）</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <footer class="share-foot">
+    只读唱词落拍 · 与同一次发谱的声部音符分谱配套；快照在发谱时冻结，不受后续改谱影响。
+  </footer>
+  <script src="{{ url_for('static', filename='share.js') }}"></script>
+</body>
+</html>

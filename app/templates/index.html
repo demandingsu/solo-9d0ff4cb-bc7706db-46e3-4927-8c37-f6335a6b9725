@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>唱词对位台</title>
+  <title>唱词对位台 · 选调发谱</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <h1>唱词对位台</h1>
-  <p class="hint">高低声部同一拍唱同一个字。每半拍一格；改谱只能把一音拆成两个同高音符，或合并相邻同高音符，总时长不变。</p>
+  <h1>唱词对位台 <span class="title-sub">选调 · 发谱 · 领谱</span></h1>
+  <p class="hint">高低声部同一拍唱同一个字。每半拍一格；改谱只能把一音拆成两个同高音符，或合并相邻同高音符，总时长不变。
+    完成对位后，在第 4 步填写两部音域、列出选调方案并分别发谱；团员用只读链接领取当时的分谱。</p>
 
   <section class="card" id="setup">
     <h2>1. 录入唱词与旋律</h2>
@@ -23,8 +24,8 @@
     </label>
     <div class="row">
       <button id="btnCreate">录入并首次对位</button>
-      <button id="btnDemo" type="button">填入示例</button>
-      <button id="btnReset" type="button">清空</button>
+      <button id="btnDemo" type="button" class="secondary">填入示例</button>
+      <button id="btnReset" type="button" class="secondary">清空工作台</button>
     </div>
   </section>
 
@@ -48,6 +49,50 @@
       <button id="btnEdit">改谱并重新对位</button>
     </div>
     <div id="result"></div>
+  </section>
+
+  <section class="card hidden" id="arrange">
+    <h2>4. 选调：填音域 → 列方案 → 选方案发谱</h2>
+    <p class="hint">方案空间：两部共同升降至多 <b>6 个半音</b>；各部还可单独<b>升/降一个八度</b>。
+      硬约束：移调后每个音都落在本部填写的最低~最高音域内；且每一格两部音高的
+      <b>高 / 低 / 相等</b>关系与原谱完全一致。列出方案后若再改底谱或改音域，发谱时会要求重新选调，本次不发新谱。</p>
+    <div class="range-grid">
+      <fieldset class="range-box">
+        <legend>高声部 A 能唱的音域</legend>
+        <div class="range-inputs">
+          <label>最低音 <input id="rangeALow" placeholder="如 G3（MIDI 55）"></label>
+          <label>最高音 <input id="rangeAHigh" placeholder="如 C6（MIDI 84）"></label>
+        </div>
+      </fieldset>
+      <fieldset class="range-box">
+        <legend>低声部 B 能唱的音域</legend>
+        <div class="range-inputs">
+          <label>最低音 <input id="rangeBLow" placeholder="如 C2（MIDI 36）"></label>
+          <label>最高音 <input id="rangeBHigh" placeholder="如 G4（MIDI 67）"></label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="row">
+      <button id="btnPlans">列出可选方案</button>
+      <button id="btnRangeDemo" type="button" class="secondary">填入演示音域</button>
+      <button id="btnRangeFromScore" type="button" class="secondary">按当前底谱实际音域填充</button>
+    </div>
+    <div id="plansMsg"></div>
+    <div id="plansList" class="plans hidden"></div>
+    <div id="publishBox" class="publish-box hidden">
+      <p class="pub-pick">已选方案：<b id="selectedPlanLabel"></b></p>
+      <p class="hint">同一方案分别为两部发谱；每次发谱给出<b>两个只读链接</b>：① 该部音符分谱；② 同一次发谱的唱词落拍。</p>
+      <div class="row">
+        <button id="btnPubA">发谱 · 高声部 A</button>
+        <button id="btnPubB">发谱 · 低声部 B</button>
+      </div>
+      <div id="publishResult"></div>
+    </div>
+  </section>
+
+  <section class="card" id="history">
+    <h2>5. 历次发谱与领谱链接 <span class="muted">（服务运行期间，旧链接始终打开当时的分谱）</span></h2>
+    <div id="pubList"><p class="hint">还没有发谱记录。完成第 4 步后，这里会列出每次发谱的两个只读链接。</p></div>
   </section>
 
   <div id="toast" class="hidden"></div>

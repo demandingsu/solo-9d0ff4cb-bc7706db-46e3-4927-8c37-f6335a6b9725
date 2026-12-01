@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分谱 · {{ part == 'A' and '高声部 A' or '低声部 B' }} · 唱词对位台</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="share-body" data-page="part" data-pid="{{ pid }}" data-part="{{ part }}">
+  <header class="share-head">
+    <h1 id="shareTitle">分谱加载中…</h1>
+    <p class="hint" id="shareMeta"></p>
+    <nav class="share-nav">
+      <a id="lyricsLink" href="#">🎵 同一次发谱的唱词落拍（只读）</a>
+    </nav>
+  </header>
+
+  <main class="card share-card">
+    <div id="partGrid" class="share-grid"></div>
+    <p class="hint" id="partFoot"></p>
+  </main>
+
+  <footer class="share-foot">
+    只读分谱 · 链接内容为发谱时冻结的快照，助教之后改底谱或发新谱都不影响本链接。
+  </footer>
+  <script src="{{ url_for('static', filename='share.js') }}"></script>
+</body>
+</html>

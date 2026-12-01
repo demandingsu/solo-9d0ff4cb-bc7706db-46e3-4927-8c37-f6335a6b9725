@@ -27,6 +27,11 @@ class ParseError(ValueError):
     """输入解析错误，消息面向用户。"""
 
 
+def canonical_name(midi: int) -> str:
+    """MIDI 音高的规范升号名，如 60 -> C4、58 -> A#3。"""
+    return f"{_SHARP_NAME[midi % 12]}{midi // 12 - 1}"
+
+
 def parse_pitch(token: str) -> tuple[int, str]:
     """把 'C4' / 'F#3' / 'Bb5' / MIDI 整数 解析为 (midi, 规范名)。"""
     token = token.strip()
@@ -34,7 +39,7 @@ def parse_pitch(token: str) -> tuple[int, str]:
         midi = int(token)
         if not 0 <= midi <= 127:
             raise ParseError(f"MIDI 音高超出范围: {token}")
-        return midi, f"{_SHARP_NAME[midi % 12]}{midi // 12 - 1}"
+        return midi, canonical_name(midi)
     m = _PITCH_RE.match(token)
     if not m:
         raise ParseError(f"无法识别的音高: {token!r}（应如 C4、F#3、Bb5 或 MIDI 整数）")
@@ -43,7 +48,7 @@ def parse_pitch(token: str) -> tuple[int, str]:
     midi = (octave + 1) * 12 + semi
     if not 0 <= midi <= 127:
         raise ParseError(f"音高超出范围: {token}")
-    return midi, f"{_SHARP_NAME[midi % 12]}{midi // 12 - 1}"
+    return midi, canonical_name(midi)
 
 
 @dataclass
